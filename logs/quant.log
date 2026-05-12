@@ -1,0 +1,20 @@
+2026-05-12 09:11:16 INFO    src.features.build | Built 49 feature columns over 400 bars
+2026-05-12 09:11:27 INFO    src.features.build | Built 49 feature columns over 500 bars
+2026-05-12 09:11:38 INFO    src.backtest.engine | Backtest done: final=9248.11 trades=20 Sharpe=-11.44 MaxDD=-8.31%
+2026-05-12 09:14:00 INFO    src.features.build | Built 49 feature columns over 2000 bars
+2026-05-12 09:14:00 INFO    src.models.train | Training on 1761 rows × 43 features
+2026-05-12 09:15:26 INFO    src.features.build | Built 49 feature columns over 2000 bars
+2026-05-12 09:15:26 INFO    src.models.train | Training on 1761 rows × 43 features
+2026-05-12 09:16:45 INFO    src.features.build | Built 49 feature columns over 2500 bars
+2026-05-12 09:16:45 INFO    src.models.train | Training on 2256 rows × 43 features
+2026-05-12 09:18:02 INFO    src.features.build | Built 49 feature columns over 2500 bars
+2026-05-12 09:18:02 INFO    src.models.train | Training on 2256 rows × 43 features
+2026-05-12 09:20:50 INFO    src.features.build | Built 49 feature columns over 2500 bars
+2026-05-12 09:20:50 INFO    src.models.train | Training on 2256 rows × 43 features
+2026-05-12 09:21:48 INFO    src.features.build | Built 49 feature columns over 2500 bars
+2026-05-12 09:21:48 INFO    src.models.train | Training on 2256 rows × 43 features
+2026-05-12 09:21:48 INFO    src.models.train | Fold 1: acc=0.502 f1=0.338
+2026-05-12 09:21:48 INFO    src.models.train | Fold 2: acc=0.560 f1=0.370
+2026-05-12 09:21:49 INFO    src.models.train | Fold 3: acc=0.592 f1=0.396
+2026-05-12 09:21:49 INFO    src.models.train | Trained final model on 2256 rows (classes present: [0, 1, 2])
+2026-05-12 09:21:49 INFO    src.models.train | Saved model artefacts to /sessions/zealous-funny-edison/tmp/tmpab8ackzf/models

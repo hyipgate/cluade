@@ -1,0 +1,96 @@
+# XAUUSD Quant — central configuration
+# Everything that varies between environments lives here.
+
+mt5:
+  # Optional — if left null, MT5 uses the credentials of the currently
+  # logged-in MT5 terminal. Fill these in to force a specific account.
+  login: null
+  password: null
+  server: null
+  terminal_path: null   # e.g. "C:/Program Files/MetaTrader 5/terminal64.exe"
+  timeout_ms: 60000
+
+symbol:
+  name: "XAUUSD"
+  # Some brokers use suffixes like "XAUUSD.m", "XAUUSDpro" — adjust if needed.
+  primary_timeframe: "M15"   # one of M1, M5, M15, M30, H1, H4, D1
+  secondary_timeframe: "M5"  # used for higher-resolution features
+  history_start: "2018-01-01"
+
+data:
+  db_path: "data/xauusd.db"
+  bars_table: "bars"
+  features_table: "features"
+  predictions_table: "predictions"
+  trades_table: "trades"
+
+features:
+  # Rolling windows in bars (of the primary timeframe).
+  return_windows: [1, 3, 5, 12, 24, 48, 96]
+  rsi_periods: [7, 14, 21]
+  atr_period: 14
+  bb_period: 20
+  bb_std: 2.0
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  vol_windows: [12, 48, 192]   # volatility lookback
+  # Triple-barrier labelling
+  tb_horizon_bars: 24          # 24 bars of M15 = 6 hours
+  tb_upper_atr_mult: 2.0
+  tb_lower_atr_mult: 2.0
+  tb_min_return: 0.0005        # ignore noise smaller than 5 pips on gold
+
+model:
+  type: "xgboost"              # xgboost | logreg | rf
+  target: "tb_label"           # column produced by labels.triple_barrier
+  test_size: 0.2
+  walkforward:
+    n_splits: 5
+    embargo_bars: 24           # avoid leakage at fold edges
+  xgboost:
+    n_estimators: 400
+    max_depth: 5
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    reg_alpha: 0.0
+    reg_lambda: 1.0
+    objective: "multi:softprob"
+    # num_class is derived from the data by the sklearn wrapper.
+    tree_method: "hist"
+    n_jobs: -1
+    random_state: 42
+  artifacts_dir: "models"
+
+backtest:
+  initial_equity: 10000.0
+  risk_per_trade: 0.01         # 1% of equity at stop distance
+  contract_size: 100           # XAUUSD: 100 oz per 1.00 lot (standard)
+  spread_points: 25            # avg gold spread on M15 retail
+  slippage_points: 5
+  commission_per_lot: 7.0      # round-turn $7/lot is typical for gold ECN
+  point_value: 0.01            # XAUUSD price step
+  min_lot: 0.01
+  lot_step: 0.01
+  max_lot: 5.0
+  stop_atr_mult: 2.0
+  take_atr_mult: 2.0
+  max_concurrent_positions: 1
+  prob_threshold_long: 0.55    # require model confidence to enter
+  prob_threshold_short: 0.55
+
+live:
+  enabled: false               # safety: must be flipped on explicitly
+  paper_mode: true             # set false only after demo-validated
+  poll_seconds: 30
+  magic_number: 270512
+  comment: "xauusd_quant"
+  max_daily_loss_pct: 3.0      # kill-switch: stop trading if -3% on the day
+  max_open_positions: 1
+  trading_hours_utc: [0, 24]   # restrict to a window if desired
+
+logging:
+  level: "INFO"
+  file: "logs/quant.log"
